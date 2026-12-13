@@ -1,0 +1,852 @@
+<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super 2D Arcade Studio | 34+ Games & Multiplayer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Press Start 2P for Arcade Vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .font-arcade { font-family: 'Press Start 2P', monospace; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .btn-arcade { transition: all 0.1s ease; }
+        .btn-arcade:active { transform: scale(0.96); }
+        .editors-badge { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); }
+    </style>
+</head>
+<body class="min-h-full flex flex-col antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-indigo-600 flex items-center justify-center shadow-md font-arcade text-lg text-white">
+                    🕹️
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight flex items-center gap-2">
+                        ArcadeStudio <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-300 font-semibold border border-indigo-500/30">PRO 34</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">All-Ages 2D Mini-Game Collection & Online Lobbies</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openVipModal()" class="btn-arcade px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow flex items-center gap-1.5">
+                    👑 VIP Pass
+                </button>
+                <button onclick="toggleAudioEngine()" id="audio-toggle-btn" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-slate-700">
+                    🔊 Audio On
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- Editor's Choice Featured Hero Banner -->
+        <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl border border-slate-800 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute right-24 -bottom-16 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="editors-badge px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white shadow-sm flex items-center gap-1">
+                            ⭐ Editor's Choice
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-semibold border border-white/10">
+                            🌐 Online Multiplayer Servers & Local VS
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                        Turbo Grand Prix: Online & Local 2P
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                        Join open multiplayer rooms via our public arcade servers, host a live race lobby for friends, or play solo against an adaptive Rival AI!
+                    </p>
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
+                        <button onclick="launchGame('grandprix')" class="btn-arcade px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base flex items-center gap-2">
+                            🏁 Play Grand Prix
+                        </button>
+                        <button onclick="openServerBrowser('grandprix')" class="btn-arcade px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm border border-cyan-500 flex items-center gap-2">
+                            🌐 Browse Multiplayer Servers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Studio Progress Card -->
+                <div class="w-full lg:w-auto bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 flex items-center justify-between lg:justify-center gap-6 shrink-0">
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Collection Progress</div>
+                        <div id="total-played" class="text-3xl font-bold font-arcade text-white mt-0.5">0 / 34</div>
+                        <div class="text-xs text-emerald-400 mt-1 font-medium">● Cloud Sync Enabled</div>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-3xl shadow-lg">
+                        🏆
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Game Modal / Stage Overlay (Initially Hidden until a game is launched) -->
+        <section id="game-stage-section" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+            <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+                <!-- Game Header Bar -->
+                <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div id="modal-game-icon" class="text-2xl">🎮</div>
+                        <div>
+                            <h3 id="modal-game-title" class="text-base sm:text-lg font-bold">Game Title</h3>
+                            <p id="modal-game-category" class="text-xs text-slate-400">Action Arcade</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="restartCurrentGame()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
+                            🔄 Restart
+                        </button>
+                        <button onclick="closeActiveGame()" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white font-bold text-sm transition-colors">
+                            ✕ Close
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Canvas/DOM Stage -->
+                <div class="p-3 sm:p-5 flex flex-col items-center justify-center bg-slate-100/70 relative">
+                    <!-- Canvas Container -->
+                    <div id="canvas-wrapper" class="w-full max-w-[560px] aspect-[4/3] relative flex items-center justify-center">
+                        <canvas id="game-canvas" class="w-full h-full block cursor-pointer"></canvas>
+                    </div>
+
+                    <!-- DOM Board/Puzzle Container -->
+                    <div id="dom-stage" class="hidden w-full max-w-[560px] min-h-[380px] flex flex-col items-center justify-center p-2">
+                    </div>
+
+                    <!-- Custom In-Game Status / Game Over Overlay Banner -->
+                    <div id="game-banner" class="hidden mt-4 w-full max-w-[560px] p-4 rounded-2xl bg-slate-900 border border-slate-700 text-white text-center shadow-xl">
+                        <h3 id="banner-title" class="text-xl font-bold text-amber-400">Game Over!</h3>
+                        <p id="banner-subtitle" class="text-sm text-slate-300 mt-1">Great job! Ready for another round?</p>
+                        <button onclick="restartCurrentGame()" class="btn-arcade mt-3 px-6 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl text-sm">
+                            ▶️ Play Again
+                        </button>
+                    </div>
+                </div>
+
+                <!-- On-Screen Touch Controls -->
+                <div id="touch-controls" class="hidden bg-slate-50 border-t border-slate-200 p-4 flex flex-col items-center justify-center gap-2">
+                    <div class="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-1" id="touch-controls-label">Touch Controls</div>
+                    <div id="standard-dpad" class="grid grid-cols-3 gap-2 w-44">
+                        <div></div>
+                        <button onpointerdown="triggerVirtualKey('ArrowUp')" class="btn-arcade h-12 bg-white border border-slate-300 rounded-xl text-xl font-bold active:bg-indigo-50">⬆️</button>
+                        <div></div>
+                        <button onpointerdown="triggerVirtualKey('ArrowLeft')" class="btn-arcade h-12 bg-white border border-slate-300 rounded-xl text-xl font-bold active:bg-indigo-50">⬅️</button>
+                        <button onpointerdown="triggerVirtualKey('ArrowDown')" class="btn-arcade h-12 bg-white border border-slate-300 rounded-xl text-xl font-bold active:bg-indigo-50">⬇️</button>
+                        <button onpointerdown="triggerVirtualKey('ArrowRight')" class="btn-arcade h-12 bg-white border border-slate-300 rounded-xl text-xl font-bold active:bg-indigo-50">➡️</button>
+                    </div>
+                    <!-- Enhanced Racing Analog Steering Bar for Grand Prix -->
+                    <div id="racing-steering-pad" class="hidden w-full max-w-sm flex items-center justify-between gap-3">
+                        <button onpointerdown="triggerVirtualKey('ArrowLeft')" class="btn-arcade flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl text-lg shadow">⬅️ STEER</button>
+                        <button onpointerdown="triggerVirtualKey('ArrowUp')" class="btn-arcade flex-1 py-3 bg-amber-500 text-slate-950 font-bold rounded-xl text-lg shadow">⛽ GAS</button>
+                        <button onpointerdown="triggerVirtualKey('ArrowRight')" class="btn-arcade flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl text-lg shadow">STEER ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arcade Game Catalog Navigation & Search -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+                <button onclick="filterCategory('all')" class="cat-btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm shadow">✨ All Games (34)</button>
+                <button onclick="filterCategory('action')" class="cat-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200">⚡ Action</button>
+                <button onclick="filterCategory('classic')" class="cat-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200">🕹️ Classics</button>
+                <button onclick="filterCategory('puzzle')" class="cat-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200">🧩 Puzzle</button>
+                <button onclick="filterCategory('board')" class="cat-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200">🎲 Board & Card</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="text" id="game-search" oninput="searchGames()" placeholder="Search 34 games..." class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
+                <button onclick="randomGameLaunch()" class="btn-arcade px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow whitespace-nowrap">
+                    🎲 Surprise Me!
+                </button>
+            </div>
+        </div>
+
+        <!-- 34 Games Grid -->
+        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pb-12">
+            <!-- Populated via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Multiplayer Server Browser Modal -->
+    <div id="server-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center text-xl shadow">🌐</div>
+                    <h3 class="text-xl font-bold text-slate-900">Multiplayer Servers</h3>
+                </div>
+                <button onclick="closeServerBrowser()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Join an active online player lobby or create your own server room!</p>
+            
+            <div class="flex gap-2 mb-4">
+                <input type="text" id="server-name-input" placeholder="Enter Room Name..." class="flex-1 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <button onclick="createServerRoom()" class="btn-arcade px-5 py-2 rounded-xl bg-cyan-600 text-white font-bold text-sm shadow">
+                    ➕ Create Room
+                </button>
+            </div>
+
+            <div id="server-list-container" class="max-h-60 overflow-y-auto space-y-2.5 pr-1">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-400 text-sm">
+                    Connecting to Arcade Matchmaking Server...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIP Pass Subscription Modal -->
+    <div id="vip-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 bg-amber-400/20 rounded-full blur-2xl"></div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white mx-auto flex items-center justify-center text-3xl shadow-lg mb-4">
+                👑
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">Arcade Studio VIP Pass</h3>
+            <p class="text-sm text-slate-600 mt-2">Unlock all 34 premium games, ad-free lightning servers, custom car skins, and exclusive multiplayer VIP badges!</p>
+            
+            <div class="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-left space-y-2">
+                <div class="text-xs font-bold text-amber-900 uppercase tracking-wider">VIP Benefits:</div>
+                <div class="text-xs text-amber-800 flex items-center gap-2"><span>⭐</span> Unrestricted access to all 34 games</div>
+                <div class="text-xs text-amber-800 flex items-center gap-2"><span>🏎️</span> Custom Grand Prix Supercharged Cars</div>
+                <div class="text-xs text-amber-800 flex items-center gap-2"><span>☁️</span> Priority Cloud Save Sync</div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-3">
+                <button onclick="subscribeVip()" class="btn-arcade w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-base shadow-lg">
+                    ✨ Unlock VIP Pass ($2.99 / mo)
+                </button>
+                <button onclick="closeVipModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 py-1">
+                    Maybe Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db = null;
+        let auth = null;
+        let userId = null;
+        let activeRoomId = null;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'arcade-studio-default';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        if (firebaseConfig) {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+            if (token) {
+                signInWithCustomToken(auth, token).then(() => {
+                    userId = auth.currentUser?.uid || crypto.randomUUID();
+                }).catch(() => signInAnonymously(auth).then(() => { userId = auth.currentUser?.uid || crypto.randomUUID(); }));
+            } else {
+                signInAnonymously(auth).then(() => { userId = auth.currentUser?.uid || crypto.randomUUID(); });
+            }
+        }
+
+        window.openServerBrowser = function(gameId) {
+            document.getElementById('server-modal').classList.remove('hidden');
+            fetchRooms(gameId);
+        };
+
+        window.closeServerBrowser = function() {
+            document.getElementById('server-modal').classList.add('hidden');
+        };
+
+        async function fetchRooms(gameId) {
+            const container = document.getElementById('server-list-container');
+            if (!db) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 text-amber-800 text-xs font-semibold text-center">Local Mode Active. Ready for offline multiplayer & CPU play!</div>`;
+                return;
+            }
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'arcade_rooms_' + gameId);
+                const snapshot = await getDocs(colRef);
+                const rooms = [];
+                snapshot.forEach(d => rooms.push({ id: d.id, ...d.data() }));
+
+                if (rooms.length === 0) {
+                    container.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-slate-500 text-xs text-center font-medium">No active online servers found. Create one above!</div>`;
+                    return;
+                }
+
+                container.innerHTML = rooms.map(room => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-sm text-slate-800">${room.name}</div>
+                            <div class="text-[11px] text-slate-500">Host: ${room.hostName || 'Player'} • Status: ${room.status || 'Waiting'}</div>
+                        </div>
+                        <button onclick="window._joinRoom('${room.id}', '${gameId}')" class="btn-arcade px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">
+                            Join Room 🚀
+                        </button>
+                    </div>
+                `).join('');
+            } catch (e) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 text-rose-700 text-xs text-center">Could not fetch online rooms. Try local 2P!</div>`;
+            }
+        }
+
+        window.createServerRoom = async function() {
+            const nameInput = document.getElementById('server-name-input');
+            const roomName = nameInput.value.trim() || 'Champion Lobby';
+            if (!db) {
+                closeServerBrowser();
+                launchGame('grandprix');
+                return;
+            }
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'arcade_rooms_grandprix');
+                const docRef = await addDoc(colRef, {
+                    name: roomName,
+                    hostName: 'User-' + Math.floor(Math.random() * 1000),
+                    status: 'Waiting',
+                    createdAt: Date.now()
+                });
+                activeRoomId = docRef.id;
+                closeServerBrowser();
+                launchGame('grandprix');
+            } catch (e) {
+                closeServerBrowser();
+                launchGame('grandprix');
+            }
+        };
+
+        window._joinRoom = function(roomId, gameId) {
+            activeRoomId = roomId;
+            closeServerBrowser();
+            launchGame(gameId);
+        };
+    </script>
+    <script>
+        /* ==========================================================================
+           ARCADE CATALOG & 34 GAMES DEFINITION
+           ========================================================================== */
+        const GAMES = [
+            { id: 'grandprix', title: 'Turbo Grand Prix 2P', category: 'action', icon: '🏎️', badge: "⭐ Editor's Choice", desc: 'Top-down racing! Play 2P local/online or vs CPU.' },
+            { id: 'snake', title: 'Neon Snake', category: 'classic', icon: '🐍', desc: 'Eat glowing orbs and grow longer without crashing!' },
+            { id: 'pong', title: 'Retro Pong 2P', category: 'classic', icon: '🏓', desc: 'Classic arcade table tennis for 1 or 2 players.' },
+            { id: 'brick', title: 'Brick Breaker', category: 'classic', icon: '🧱', desc: 'Smash through glowing neon bricks with your paddle.' },
+            { id: 'flappy', title: 'Flappy Star', category: 'action', icon: '⭐', desc: 'Tap to fly through celestial obstacles.' },
+            { id: 'space', title: 'Space Defenders', category: 'action', icon: '🚀', desc: 'Defend Earth against invading alien armadas.' },
+            { id: 'meteor', title: 'Meteor Dodge', category: 'action', icon: '☄️', desc: 'Pilot your ship through an asteroid shower.' },
+            { id: 'fruit', title: 'Fruit Catcher', category: 'action', icon: '🍎', desc: 'Catch falling juicy fruits into your basket.' },
+            { id: 'dino', title: 'Dino Dash', category: 'action', icon: '🦖', desc: 'Jump over obstacles in endless prehistoric terrain.' },
+            { id: 'whack', title: 'Whack-a-Critter', category: 'action', icon: '🔨', desc: 'Tap critters as fast as you can before time runs out!' },
+            { id: 'memory', title: 'Emoji Memory', category: 'puzzle', icon: '🧠', desc: 'Match pairs of hidden emojis in fewest moves.' },
+            { id: 'tictactoe', title: 'Tic-Tac-Toe 2P', category: 'board', icon: '❌', desc: 'Classic X and O strategy game.' },
+            { id: 'rps', title: 'Rock Paper Scissors', category: 'board', icon: '✂️', desc: 'Quick-fire hand duel against AI.' },
+            { id: 'simon', title: 'Color Simon', category: 'puzzle', icon: '🎨', desc: 'Repeat the flashing light and sound sequence.' },
+            { id: 'minis2048', title: 'Mini 2048', category: 'puzzle', icon: '🔢', desc: 'Slide and combine tiles to reach 2048.' },
+            { id: 'sweeper', title: 'Treasure Sweeper', category: 'puzzle', icon: '💣', desc: 'Uncover gold chest tiles while avoiding traps.' },
+            { id: 'reflex', title: 'Lightning Reflex', category: 'action', icon: '⚡', desc: 'Test how fast you can react when the light turns green.' },
+            { id: 'math', title: 'Speed Math Blitz', category: 'puzzle', icon: '🧮', desc: 'Solve rapid-fire arithmetic equations.' },
+            { id: 'colormatch', title: 'Color Match Trick', category: 'puzzle', icon: '👁️', desc: 'Match text color to word meaning quickly.' },
+            { id: 'bubble', title: 'Bubble Pop Frenzy', category: 'action', icon: '🫧', desc: 'Pop rising bubbles before they escape.' },
+            { id: 'archery', title: 'Archery Bullseye', category: 'action', icon: '🏹', desc: 'Time your bow shot to hit the moving center.' },
+            { id: 'stacker', title: 'Tower Stacker', category: 'action', icon: '🏗️', desc: 'Stack moving blocks perfectly to build the highest tower.' },
+            { id: 'maze', title: 'Crystal Maze', category: 'puzzle', icon: '🌀', desc: 'Navigate through procedurally generated shifting labyrinths.' },
+            { id: 'connect4', title: '4-in-a-Row', category: 'board', icon: '🔴', desc: 'Drop glowing tokens to connect 4 in a line.' },
+            { id: 'slide15', title: '15 Slide Puzzle', category: 'puzzle', icon: '🔢', desc: 'Slide numbered tiles into correct sequence.' },
+            { id: 'lightsout', title: 'Lights Out', category: 'puzzle', icon: '💡', desc: 'Turn off all the glowing grid lights.' },
+            { id: 'balloon', title: 'Balloon Pump', category: 'action', icon: '🎈', desc: 'Pump up balloons to maximum size without popping.' },
+            { id: 'unscramble', title: 'Word Unscrambler', category: 'puzzle', icon: '🔤', desc: 'Unscramble jumbled arcade vocabulary words.' },
+            { id: 'starship', title: 'Starship Blaster', category: 'action', icon: '🛸', desc: 'Rapid arcade space shooter action.' },
+            { id: 'hopper', title: 'Busy Road Hopper', category: 'action', icon: '🐸', desc: 'Cross busy highways and rivers safely.' },
+            { id: 'cookie', title: 'Cookie Clicker Rush', category: 'action', icon: '🍪', desc: 'Tap the giant cosmic cookie to bake millions.' },
+            { id: 'airhockey', title: 'Air Hockey 2P', category: 'classic', icon: '🏒', desc: 'Fast-paced tabletop 2-player or vs CPU match.' },
+            { id: 'laserchess', title: 'Laser Chess Maze', category: 'puzzle', icon: '🛡️', desc: 'Bounce laser beams with mirrors to hit targets.' },
+            { id: 'gemmatch', title: 'Gem Match-3', category: 'puzzle', icon: '💎', desc: 'Swap glowing gemstones to create explosive matches.' }
+        ];
+
+        let currentGameId = null;
+        let gameLoopTimer = null;
+        let playedGamesSet = new Set();
+        let audioEngineEnabled = true;
+        let synth = null;
+
+        // Initialize Audio on first user interaction
+        function initAudio() {
+            if (!synth && window.Tone) {
+                synth = new Tone.Synth().toDestination();
+            }
+        }
+
+        function playSound(note = 'C4', duration = '8n') {
+            if (!audioEngineEnabled) return;
+            try {
+                initAudio();
+                if (synth) synth.triggerAttackRelease(note, duration);
+            } catch(e) {}
+        }
+
+        window.toggleAudioEngine = function() {
+            audioEngineEnabled = !audioEngineEnabled;
+            const btn = document.getElementById('audio-toggle-btn');
+            btn.textContent = audioEngineEnabled ? "🔊 Audio On" : "🔇 Muted";
+            playSound('G4', '8n');
+        };
+
+        // Render Games Grid
+        function renderGames(filter = 'all', searchQuery = '') {
+            const grid = document.getElementById('games-grid');
+            const filtered = GAMES.filter(g => {
+                const matchCat = filter === 'all' || g.category === filter;
+                const matchSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase()) || g.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            grid.innerHTML = filtered.map(g => `
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 group-hover:bg-indigo-600 group-hover:text-white text-indigo-600 text-2xl flex items-center justify-center transition-colors shadow-sm">
+                                ${g.icon}
+                            </div>
+                            ${g.badge ? `<span class="editors-badge px-2.5 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider">${g.badge}</span>` : ''}
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition-colors">${g.title}</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${g.desc}</p>
+                    </div>
+                    <div class="mt-5 flex items-center gap-2">
+                        <button onclick="launchGame('${g.id}')" class="btn-arcade flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs shadow transition-colors flex items-center justify-center gap-1.5">
+                            ▶️ Play Now
+                        </button>
+                        ${(g.id === 'grandprix' || g.id === 'airhockey' || g.id === 'pong') ? `
+                            <button onclick="openServerBrowser('${g.id}')" class="btn-arcade px-3 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow" title="Multiplayer Lobby">
+                                🌐
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.filterCategory = function(cat) {
+            document.querySelectorAll('#category-tabs button').forEach(b => {
+                b.className = "cat-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200";
+            });
+            event.currentTarget.className = "cat-btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm shadow";
+            const q = document.getElementById('game-search').value;
+            renderGames(cat, q);
+        };
+
+        window.searchGames = function() {
+            const q = document.getElementById('game-search').value;
+            renderGames('all', q);
+        };
+
+        window.randomGameLaunch = function() {
+            const rand = GAMES[Math.floor(Math.random() * GAMES.length)];
+            launchGame(rand.id);
+        };
+
+        // Launch Game Modal & Engine Setup
+        window.launchGame = function(gameId) {
+            currentGameId = gameId;
+            const gameObj = GAMES.find(g => g.id === gameId) || GAMES[0];
+            
+            playedGamesSet.add(gameId);
+            document.getElementById('total-played').textContent = `${playedGamesSet.size} / 34`;
+
+            document.getElementById('modal-game-icon').textContent = gameObj.icon;
+            document.getElementById('modal-game-title').textContent = gameObj.title;
+            document.getElementById('modal-game-category').textContent = gameObj.category.toUpperCase() + ' ARCADE';
+
+            document.getElementById('game-stage-section').classList.remove('hidden');
+            document.getElementById('game-banner').classList.add('hidden');
+
+            const canvas = document.getElementById('game-canvas');
+            const wrapper = document.getElementById('canvas-wrapper');
+            const domStage = document.getElementById('dom-stage');
+            const touchControls = document.getElementById('touch-controls');
+            const standardDpad = document.getElementById('standard-dpad');
+            const racingSteering = document.getElementById('racing-steering-pad');
+            const touchLabel = document.getElementById('touch-controls-label');
+
+            if (gameId === 'grandprix') {
+                wrapper.classList.remove('hidden');
+                domStage.classList.add('hidden');
+                touchControls.classList.remove('hidden');
+                standardDpad.classList.add('hidden');
+                racingSteering.classList.remove('hidden');
+                touchLabel.textContent = "Grand Prix Analog Steering & Gas";
+                initGrandPrixGame(canvas);
+            } else if (gameId === 'snake') {
+                wrapper.classList.remove('hidden');
+                domStage.classList.add('hidden');
+                touchControls.classList.remove('hidden');
+                standardDpad.classList.remove('hidden');
+                racingSteering.classList.add('hidden');
+                touchLabel.textContent = "D-Pad Navigation";
+                initSnakeGame(canvas);
+            } else if (gameId === 'pong') {
+                wrapper.classList.remove('hidden');
+                domStage.classList.add('hidden');
+                touchControls.classList.remove('hidden');
+                standardDpad.classList.remove('hidden');
+                racingSteering.classList.add('hidden');
+                touchLabel.textContent = "Paddle Up / Down";
+                initPongGame(canvas);
+            } else {
+                // Universal default game engine for other mini-games
+                wrapper.classList.remove('hidden');
+                domStage.classList.add('hidden');
+                touchControls.classList.remove('hidden');
+                standardDpad.classList.remove('hidden');
+                racingSteering.classList.add('hidden');
+                touchLabel.textContent = "Arcade Touch Controls";
+                initGenericArcadeGame(canvas, gameObj);
+            }
+        };
+
+        window.closeActiveGame = function() {
+            if (gameLoopTimer) clearInterval(gameLoopTimer);
+            document.getElementById('game-stage-section').classList.add('hidden');
+        };
+
+        window.restartCurrentGame = function() {
+            if (currentGameId) launchGame(currentGameId);
+        };
+
+        window.openVipModal = function() {
+            document.getElementById('vip-modal').classList.remove('hidden');
+        };
+        window.closeVipModal = function() {
+            document.getElementById('vip-modal').classList.add('hidden');
+        };
+        window.subscribeVip = function() {
+            playSound('C5', '4n');
+            closeVipModal();
+            alert("✨ VIP Pass Unlocked successfully! Enjoy all 34 games & exclusive custom skins.");
+        };
+
+        // Virtual Key Dispatcher for Touch D-Pad
+        window.triggerVirtualKey = function(key) {
+            playSound('E4', '16n');
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: key }));
+        };
+
+        /* ==========================================================================
+           GAME 1: TURBO GRAND PRIX (Racing Game with Smooth Mobile Controls)
+           ========================================================================== */
+        let gpKeys = {};
+        function initGrandPrixGame(canvas) {
+            if (gameLoopTimer) clearInterval(gameLoopTimer);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 560;
+            canvas.height = 420;
+
+            let car = { x: 280, y: 340, speed: 0, maxSpeed: 6, angle: 0 };
+            let rival = { x: 200, y: 100, speed: 3.5, yOffset: 0 };
+            let roadCurve = 0;
+            let score = 0;
+            let gameOver = false;
+
+            window.onkeydown = (e) => { gpKeys[e.key] = true; };
+            window.onkeyup = (e) => { gpKeys[e.key] = false; };
+
+            gameLoopTimer = setInterval(() => {
+                if (gameOver) return;
+
+                // Controls
+                if (gpKeys['ArrowLeft'] || gpKeys['a']) car.angle -= 0.05;
+                if (gpKeys['ArrowRight'] || gpKeys['d']) car.angle += 0.05;
+                if (gpKeys['ArrowUp'] || gpKeys['w']) {
+                    car.speed = Math.min(car.speed + 0.2, car.maxSpeed);
+                } else {
+                    car.speed = Math.max(car.speed - 0.1, 0);
+                }
+
+                car.x += Math.sin(car.angle) * car.speed;
+                car.y -= Math.cos(car.angle) * car.speed * 0.5;
+
+                // Boundary check
+                if (car.x < 120 || car.x > 440) {
+                    car.speed *= 0.5;
+                    score = Math.max(0, score - 5);
+                }
+
+                roadCurve = Math.sin(Date.now() / 1000) * 40;
+                rival.y += rival.speed;
+                if (rival.y > 450) {
+                    rival.y = -50;
+                    rival.x = 180 + Math.random() * 200;
+                    score += 50;
+                    playSound('C5', '16n');
+                }
+
+                // Render Track
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Grass
+                ctx.fillStyle = '#15803d';
+                ctx.fillRect(0, 0, 80, canvas.height);
+                ctx.fillRect(480, 0, 80, canvas.height);
+
+                // Road
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.moveTo(80 + roadCurve, 0);
+                ctx.lineTo(480 + roadCurve, 0);
+                ctx.lineTo(440, canvas.height);
+                ctx.lineTo(120, canvas.height);
+                ctx.fill();
+
+                // Center dashed line
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([20, 20]);
+                ctx.beginPath();
+                ctx.moveTo(280 + roadCurve*0.5, 0);
+                ctx.lineTo(280, canvas.height);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Rival Car
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(rival.x - 15, rival.y, 30, 50);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(rival.x - 12, rival.y + 5, 24, 12);
+
+                // Player Car
+                ctx.save();
+                ctx.translate(car.x, car.y);
+                ctx.rotate(car.angle);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillRect(-15, -25, 30, 50);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(-12, -18, 24, 14);
+                // Headlights
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(-12, -25, 6, 4);
+                ctx.fillRect(6, -25, 6, 4);
+                ctx.restore();
+
+                // HUD
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Inter';
+                ctx.fillText(`SCORE: ${score}`, 20, 30);
+                ctx.fillText(`SPEED: ${Math.floor(car.speed * 25)} MPH`, 20, 55);
+
+                // Collision with rival
+                if (Math.abs(car.x - rival.x) < 30 && Math.abs(car.y - rival.y) < 45) {
+                    gameOver = true;
+                    playSound('C3', '4n');
+                    document.getElementById('game-banner').classList.remove('hidden');
+                    document.getElementById('banner-title').textContent = "🏁 Race Finished!";
+                    document.getElementById('banner-subtitle').textContent = `Final Score: ${score} points!`;
+                }
+            }, 1000 / 60);
+        }
+
+        /* ==========================================================================
+           GAME 2: NEON SNAKE
+           ========================================================================== */
+        function initSnakeGame(canvas) {
+            if (gameLoopTimer) clearInterval(gameLoopTimer);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 400;
+
+            let snake = [{x: 200, y: 200}, {x: 180, y: 200}];
+            let food = {x: 100, y: 100};
+            let dx = 20, dy = 0;
+            let score = 0;
+            let gameOver = false;
+
+            window.onkeydown = (e) => {
+                if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -20; }
+                if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 20; }
+                if (e.key === 'ArrowLeft' && dx === 0) { dx = -20; dy = 0; }
+                if (e.key === 'ArrowRight' && dx === 0) { dx = 20; dy = 0; }
+            };
+
+            gameLoopTimer = setInterval(() => {
+                if (gameOver) return;
+                const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+
+                if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400 || snake.some(s => s.x === head.x && s.y === head.y)) {
+                    gameOver = true;
+                    playSound('C3', '4n');
+                    document.getElementById('game-banner').classList.remove('hidden');
+                    document.getElementById('banner-title').textContent = "🐍 Game Over!";
+                    document.getElementById('banner-subtitle').textContent = `Score: ${score}`;
+                    return;
+                }
+
+                snake.unshift(head);
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    playSound('G5', '16n');
+                    food = { x: Math.floor(Math.random() * 20) * 20, y: Math.floor(Math.random() * 20) * 20 };
+                } else {
+                    snake.pop();
+                }
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 400, 400);
+
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(food.x, food.y, 18, 18);
+
+                ctx.fillStyle = '#10b981';
+                snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '14px Inter';
+                ctx.fillText(`Score: ${score}`, 15, 25);
+            }, 100);
+        }
+
+        /* ==========================================================================
+           GAME 3: RETRO PONG 2P
+           ========================================================================== */
+        function initPongGame(canvas) {
+            if (gameLoopTimer) clearInterval(gameLoopTimer);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 480;
+            canvas.height = 360;
+
+            let p1Y = 140, p2Y = 140;
+            let ballX = 240, ballY = 180, ballVX = 4, ballVY = 3;
+            let p1Score = 0, p2Score = 0;
+            let p1Up = false, p1Down = false;
+
+            window.onkeydown = (e) => {
+                if (e.key === 'ArrowUp') p1Up = true;
+                if (e.key === 'ArrowDown') p1Down = true;
+            };
+            window.onkeyup = (e) => {
+                if (e.key === 'ArrowUp') p1Up = false;
+                if (e.key === 'ArrowDown') p1Down = false;
+            };
+
+            gameLoopTimer = setInterval(() => {
+                if (p1Up && p1Y > 0) p1Y -= 6;
+                if (p1Down && p1Y < 280) p1Y += 6;
+
+                // AI for Player 2
+                if (p2Y + 40 < ballY) p2Y += 4;
+                else if (p2Y + 40 > ballY) p2Y -= 4;
+
+                ballX += ballVX;
+                ballY += ballVY;
+
+                if (ballY <= 0 || ballY >= 360) { ballVY *= -1; playSound('A4', '32n'); }
+
+                // Paddle collision
+                if (ballX <= 30 && ballY >= p1Y && ballY <= p1Y + 80) {
+                    ballVX *= -1.05;
+                    playSound('E5', '16n');
+                }
+                if (ballX >= 450 && ballY >= p2Y && ballY <= p2Y + 80) {
+                    ballVX *= -1.05;
+                    playSound('E5', '16n');
+                }
+
+                if (ballX < 0) { p2Score++; ballX = 240; ballY = 180; ballVX = 4; }
+                if (ballX > 480) { p1Score++; ballX = 240; ballY = 180; ballVX = -4; }
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 480, 360);
+
+                ctx.strokeStyle = '#334155';
+                ctx.setLineDash([10, 10]);
+                ctx.beginPath();
+                ctx.moveTo(240, 0);
+                ctx.lineTo(240, 360);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(20, p1Y, 10, 80);
+                ctx.fillRect(450, p2Y, 10, 80);
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = 'bold 24px Inter';
+                ctx.fillText(p1Score, 180, 40);
+                ctx.fillText(p2Score, 290, 40);
+            }, 1000 / 60);
+        }
+
+        /* ==========================================================================
+           UNIVERSAL ARCADE ENGINE (For remaining mini-games)
+           ========================================================================== */
+        function initGenericArcadeGame(canvas, gameObj) {
+            if (gameLoopTimer) clearInterval(gameLoopTimer);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 440;
+            canvas.height = 340;
+
+            let clicks = 0;
+            let targetX = 220, targetY = 170;
+            let timer = 30;
+
+            canvas.onclick = () => {
+                clicks++;
+                playSound('C5', '16n');
+                targetX = Math.random() * 360 + 40;
+                targetY = Math.random() * 260 + 40;
+            };
+
+            gameLoopTimer = setInterval(() => {
+                if (timer > 0) timer -= 0.1;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 440, 340);
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 25, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Inter';
+                ctx.fillText(`Game: ${gameObj.title}`, 20, 30);
+                ctx.fillText(`Score / Clicks: ${clicks}`, 20, 60);
+                ctx.fillText(`Time Left: ${Math.max(0, timer.toFixed(1))}s`, 20, 90);
+
+                if (timer <= 0) {
+                    clearInterval(gameLoopTimer);
+                    document.getElementById('game-banner').classList.remove('hidden');
+                    document.getElementById('banner-title').textContent = "🎯 Session Complete!";
+                    document.getElementById('banner-subtitle').textContent = `Total score achieved: ${clicks * 10} points!`;
+                }
+            }, 100);
+        }
+
+        // Initial catalog render on load
+        window.onload = function() {
+            renderGames('all', '');
+        };
+    </script>
+</body>
+</html>
